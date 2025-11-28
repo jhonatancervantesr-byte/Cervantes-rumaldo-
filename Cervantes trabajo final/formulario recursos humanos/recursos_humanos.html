@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario de Recursos Humanos</title>
+  <link rel="stylesheet" href="recursos_humanos.css">
+</head>
+<body>
+  <div class="formulario">
+    <h2>Recursos Humanos</h2>
+    <form id="rrhhForm">
+
+      <label>Nombre completo *</label>
+      <input type="text" name="nombre" required placeholder="Tu nombre y apellido">
+
+      <label>Email corporativo *</label>
+      <input type="email" name="email" required placeholder="ejemplo@empresa.com">
+
+      <label>Área / Departamento *</label>
+      <input type="text" name="departamento" required placeholder="Ejemplo: Sistemas, Ventas...">
+
+      <label>Tipo de solicitud *</label>
+      <select name="tipo" required>
+        <option value="">Selecciona…</option>
+        <option value="Vacaciones">Solicitud de vacaciones</option>
+        <option value="Cambio de puesto">Cambio de puesto</option>
+        <option value="Hoja de horarios">Hoja de horarios</option>
+        <option value="Revisión de desempeño">Revisión de desempeño</option>
+        <option value="Otro">Otro</option>
+      </select>
+
+      <label>Fecha de inicio (si aplica)</label>
+      <input type="date" name="fecha_inicio">
+
+      <label>Fecha de fin (si aplica)</label>
+      <input type="date" name="fecha_fin">
+
+      <label>Descripción / Detalles *</label>
+      <textarea name="descripcion" required placeholder="Escribe los detalles de tu solicitud..."></textarea>
+
+      <button type="submit">Enviar solicitud</button>
+    </form>
+
+    <div class="mensaje" id="mensajeExito">✅ ¡Tu solicitud fue enviada a Recursos Humanos!</div>
+  </div>
+
+  <script>
+    const form = document.getElementById("rrhhForm");
+    const mensaje = document.getElementById("mensajeExito");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const datos = Object.fromEntries(new FormData(form).entries());
+      console.log("Datos enviados:", datos);
+      mensaje.style.display = "block";
+      setTimeout(() => { mensaje.style.display = "none"; }, 3000);
+      form.reset();
+    });
+  </script>
+</body>
+</html>

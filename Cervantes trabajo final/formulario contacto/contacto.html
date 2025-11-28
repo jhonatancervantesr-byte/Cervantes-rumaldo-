@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario de Contacto</title>
+  <link rel="stylesheet" href="contacto.css">
+</head>
+<body>
+  <div class="formulario">
+    <h2>Formulario de Contacto</h2>
+    <form id="contactoForm">
+      <label>Nombre *</label>
+      <input type="text" name="nombre" required placeholder="Tu nombre">
+
+      <label>Apellido *</label>
+      <input type="text" name="apellido" required placeholder="Tu apellido">
+
+      <label>Email *</label>
+      <input type="email" name="email" required placeholder="ejemplo@correo.com">
+
+      <label>Teléfono</label>
+      <input type="tel" name="telefono" placeholder="+51 999 999 999">
+
+      <label>Empresa</label>
+      <input type="text" name="empresa" placeholder="Nombre de empresa">
+
+      <label>Interés principal *</label>
+      <select name="interes" required>
+        <option value="">Selecciona…</option>
+        <option value="Demostración">Demostración</option>
+        <option value="Precios">Precios</option>
+        <option value="Soporte">Soporte</option>
+        <option value="Otro">Otro</option>
+      </select>
+
+      <label>Mensaje</label>
+      <textarea name="mensaje" placeholder="Escribe tu mensaje aquí..."></textarea>
+
+      <button type="submit">Enviar</button>
+    </form>
+    <div class="mensaje" id="mensajeExito">¡Gracias! Tu solicitud fue enviada.</div>
+  </div>
+
+  <script>
+    const form = document.getElementById("contactoForm");
+    const mensaje = document.getElementById("mensajeExito");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const datos = Object.fromEntries(new FormData(form).entries());
+      console.log("Datos enviados:", datos);
+      mensaje.style.display = "block";
+      setTimeout(() => { mensaje.style.display = "none"; }, 3000);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
+

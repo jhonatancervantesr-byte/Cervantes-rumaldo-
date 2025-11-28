@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Aventura Física Para los niños 🔬</title>
+    <!-- Vincula el archivo de estilos externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Panel superior con estadísticas del juego -->
+    <div class="stats-panel">
+        <div class="stat">⭐ <span id="score">0</span></div> <!-- Muestra puntaje -->
+        <div class="stat">🎯 <span id="experiments">0</span>/6</div> <!-- Experimentos completados -->
+        <div class="stat">🏆 <span id="level">Novato</span></div> <!-- Nivel del jugador -->
+    </div>
+
+    <!-- Encabezado principal -->
+    <div class="header">
+        <h1>🚀 AVENTURA FÍSICA PARA LOS NIÑOS🔬</h1>
+        <p style="font-size: 1.4em;">¡Experimenta, juega y aprende!</p>
+    </div>
+
+    <!-- Menú de pestañas para elegir los experimentos -->
+    <div class="tabs">
+        <div class="tab active" onclick="showTab(0)">🚀 Cohete</div>
+        <div class="tab" onclick="showTab(1)">⚖️ Palanca</div>
+        <div class="tab" onclick="showTab(2)">💡 Circuito</div>
+        <div class="tab" onclick="showTab(3)">🏎️ Fricción</div>
+        <div class="tab" onclick="showTab(4)">⚡ Energía</div>
+        <div class="tab" onclick="showTab(5)">🎯 Quiz</div>
+    </div>
+
+    <!-- ===================== EXPERIMENTO 1: COHETE ===================== -->
+    <div class="experiment-section active">
+        <div class="game-card">
+            <h2 class="game-title">🚀 Lanzamiento del Cohete</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 20px;">
+                ¡Aprende sobre la 3ra Ley de Newton: Acción y Reacción!
+            </p>
+
+            <!-- Zona del experimento (animación del cohete) -->
+            <div class="game-area" style="background: linear-gradient(to bottom, #1a1a2e, #16213e, #0f3460);">
+                <div class="rocket" id="rocket">
+                    <div class="flame" id="flame" style="opacity: 0;"></div>
+                </div>
+            </div>
+
+            <!-- Botones para controlar el experimento -->
+            <div style="text-align: center;">
+                <button class="btn" onclick="launchRocket()">🚀 ¡LANZAR COHETE!</button>
+                <button class="btn" onclick="resetRocket()">🔄 Reiniciar</button>
+            </div>
+
+            <!-- Caja con información educativa -->
+            <div class="info-box">
+                <strong>🧠 ¿Sabías que...?</strong> Los cohetes funcionan expulsando gases hacia abajo, 
+                lo que empuja el cohete hacia arriba. ¡Es como cuando sueltas un globo inflado!
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== EXPERIMENTO 2: PALANCA ===================== -->
+    <div class="experiment-section">
+        <div class="game-card">
+            <h2 class="game-title">⚖️ La Palanca Mágica</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 20px;">
+                ¡Descubre cómo levantar objetos pesados con menos esfuerzo!
+            </p>
+
+            <!-- Área del experimento: palanca y pesos -->
+            <div class="game-area">
+                <div class="lever-system">
+                    <div class="fulcrum"></div> <!-- Punto de apoyo -->
+                    <div class="lever-bar" id="leverBar"></div> <!-- Barra principal -->
+                    <div class="weight weight-left" id="weightLeft">1kg</div> <!-- Peso lado izquierdo -->
+                    <div class="weight weight-right" id="weightRight">?</div> <!-- Peso lado derecho -->
+                </div>
+            </div>
+
+            <!-- Botones para interactuar con la palanca -->
+            <div style="text-align: center;">
+                <button class="btn" onclick="addWeight(1)">+1 kg Izquierda</button>
+                <button class="btn" onclick="addWeight(-1)">+1 kg Derecha</button>
+                <button class="btn" onclick="resetLever()">🔄 Reiniciar</button>
+            </div>
+
+            <!-- Caja informativa -->
+            <div class="info-box">
+                <strong>🧠 Dato curioso:</strong> Arquímedes dijo: "Dame un punto de apoyo 
+                y moveré el mundo". ¡Con una palanca puedes levantar cosas muy pesadas!
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== EXPERIMENTO 3: CIRCUITO ===================== -->
+    <div class="experiment-section">
+        <div class="game-card">
+            <h2 class="game-title">💡 El Circuito Eléctrico</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 20px;">
+                ¡Conecta el circuito y enciende la bombilla!
+            </p>
+
+            <!-- Representación visual del circuito -->
+            <div class="game-area">
+                <div class="circuit">
+                    <div class="battery">
+                        <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); color: white;">
+                            Batería
+                        </div>
+                    </div>
+                    <div class="wire"></div>
+                    <div class="bulb-container">
+                        <div class="bulb" id="lightBulb"></div>
+                    </div>
+                    <div class="wire"></div>
+                </div>
+            </div>
+
+            <!-- Botón para activar o desactivar el circuito -->
+            <div style="text-align: center;">
+                <button class="btn" onclick="toggleCircuit()">⚡ Conectar/Desconectar</button>
+            </div>
+
+            <div class="info-box">
+                <strong>🧠 Increíble:</strong> La electricidad viaja casi a la velocidad de la luz. 
+                ¡Por eso la luz se enciende al instante cuando presionas el interruptor!
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== EXPERIMENTO 4: FRICCIÓN ===================== -->
+    <div class="experiment-section">
+        <div class="game-card">
+            <h2 class="game-title">🏎️ Carrera de Fricción</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 20px;">
+                ¡Mira cómo la fricción afecta la velocidad!
+            </p>
+
+            <!-- Dos pistas: una lisa y otra rugosa -->
+            <div class="game-area">
+                <div class="friction-track">
+                    <div>
+                        <h3>Pista Lisa (Menos Fricción) 🧊</h3>
+                        <div class="track smooth-track">
+                            <div class="car" id="car1"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Pista Rugosa (Más Fricción) 🪨</h3>
+                        <div class="track rough-track">
+                            <div class="car" id="car2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botones de control -->
+            <div style="text-align: center;">
+                <button class="btn" onclick="startRace()">🏁 ¡Iniciar Carrera!</button>
+                <button class="btn" onclick="resetRace()">🔄 Reiniciar</button>
+            </div>
+
+            <div class="info-box">
+                <strong>🧠 Dato interesante:</strong> La fricción es la fuerza que frena el movimiento. 
+                ¡Sin fricción no podríamos caminar ni frenar bicicletas!
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== EXPERIMENTO 5: ENERGÍA ===================== -->
+    <div class="experiment-section">
+        <div class="game-card">
+            <h2 class="game-title">⚡ El Péndulo de Energía</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 20px;">
+                ¡La energía nunca se pierde, solo se transforma!
+            </p>
+
+            <!-- Animación del péndulo -->
+            <div class="game-area">
+                <div class="pendulum-container">
+                    <div class="pendulum-string">
+                        <div class="pendulum-ball"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Texto explicativo sobre la energía -->
+            <div style="text-align: center;">
+                <p style="font-size: 1.2em; margin: 20px;">
+                    En el punto más alto: <strong>Energía Potencial ⬆️</strong><br>
+                    En el punto más bajo: <strong>Energía Cinética ⚡</strong>
+                </p>
+            </div>
+
+            <div class="info-box">
+                <strong>🧠 Fascinante:</strong> La energía potencial (altura) se convierte en 
+                energía cinética (movimiento) y viceversa. ¡Como en un columpio!
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== QUIZ FINAL ===================== -->
+    <div class="experiment-section">
+        <div class="game-card">
+            <h2 class="game-title">🎯 Quiz de Física</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 20px;">
+                ¡Demuestra lo que has aprendido!
+            </p>
+
+            <!-- Contenedor de las preguntas -->
+            <div class="game-area">
+                <div id="quizContainer">
+                    <h3 style="margin-bottom: 20px;">Pregunta 1: ¿Qué hace que los objetos caigan al suelo?</h3>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">A) La gravedad </div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">B) El viento</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">C) La magia</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">D) El magnetismo</div>
+                </div>
+            </div>
+
+            <!-- Botón para pasar a la siguiente pregunta -->
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn" onclick="nextQuestion()">➡️ Siguiente Pregunta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vincula el archivo de JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

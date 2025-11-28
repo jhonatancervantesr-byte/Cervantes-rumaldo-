@@ -1,0 +1,486 @@
+/* ----------------------------
+   REGLAS BÁSICAS Y CONFIGURACIÓN GLOBAL
+-----------------------------*/
+
+
+/* Estilo general del cuerpo de la página */
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif; /* Fuente divertida para niños */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); /* Fondo degradado colorido */
+    min-height: 100vh; /* Ocupa toda la pantalla */
+    padding: 20px;
+    overflow-x: hidden; /* Oculta el scroll horizontal */
+}
+
+/* ----------------------------
+   ENCABEZADO PRINCIPAL
+-----------------------------*/
+.header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+/* Título principal animado */
+h1 {
+    font-size: 3.5em;
+    text-shadow: 4px 4px 8px rgba(0,0,0,0.4);
+    animation: rainbow 3s infinite; /* Animación de cambio de color */
+}
+
+/* Animación de colores del título */
+@keyframes rainbow {
+    0% { color: #fff; }
+    25% { color: #ffd93d; }
+    50% { color: #6bffb8; }
+    75% { color: #ff6bcb; }
+    100% { color: #fff; }
+}
+
+/* ----------------------------
+   PANEL DE ESTADÍSTICAS FIJO
+-----------------------------*/
+.stats-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.95);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    z-index: 1000;
+    min-width: 180px;
+}
+
+/* Texto de las estadísticas */
+.stat {
+    font-size: 1.3em;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ----------------------------
+   TABS DE NAVEGACIÓN
+-----------------------------*/
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+/* Cada botón de tab */
+.tab {
+    background: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: bold;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Efecto hover en las pestañas */
+.tab:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Pestaña activa */
+.tab.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+/* ----------------------------
+   SECCIONES DE EXPERIMENTOS
+-----------------------------*/
+.experiment-section {
+    display: none; /* Ocultas por defecto */
+}
+
+.experiment-section.active {
+    display: block;
+    animation: fadeIn 0.5s; /* Animación al mostrarse */
+}
+
+/* Animación de aparición */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ----------------------------
+   TARJETA DE JUEGO / EXPERIMENTO
+-----------------------------*/
+.game-card {
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 800px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+/* Título de cada experimento */
+.game-title {
+    font-size: 2em;
+    color: #667eea;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Área donde se ejecuta la simulación */
+.game-area {
+    background: #f8f9ff;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    min-height: 300px;
+    position: relative;
+}
+
+/* ----------------------------
+   BOTONES
+-----------------------------*/
+.btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1.2em;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    margin: 10px;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* ----------------------------
+   EXPERIMENTO: COHETE
+-----------------------------*/
+.rocket {
+    width: 60px;
+    height: 100px;
+    background: linear-gradient(to bottom, #ff6b6b, #ff8787);
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50% 50% 10px 10px;
+    transition: bottom 2s ease-in-out; /* Movimiento suave al despegar */
+}
+
+/* Emoji del cohete */
+.rocket::before {
+    content: '🚀';
+    font-size: 3em;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Llama del cohete */
+.flame {
+    width: 40px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, #ff6b00, #ffd93d);
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    opacity: 0;
+    animation: flicker 0.2s infinite; /* Parpadeo de la llama */
+}
+
+/* Animación de llama */
+@keyframes flicker {
+    0%, 100% { opacity: 0.8; transform: translateX(-50%) scaleY(1); }
+    50% { opacity: 1; transform: translateX(-50%) scaleY(1.2); }
+}
+
+/* ----------------------------
+   EXPERIMENTO: PALANCA
+-----------------------------*/
+.lever-system {
+    position: relative;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* Punto de apoyo (fulcro) */
+.fulcrum {
+    width: 60px;
+    height: 60px;
+    background: #8b4513;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    position: absolute;
+    bottom: 50px;
+}
+
+/* Barra de la palanca */
+.lever-bar {
+    width: 400px;
+    height: 20px;
+    background: linear-gradient(to right, #a0522d, #8b4513);
+    position: absolute;
+    bottom: 108px;
+    border-radius: 10px;
+    transform-origin: center;
+    transition: transform 0.5s;
+}
+
+/* Pesos */
+.weight {
+    width: 60px;
+    height: 60px;
+    background: #666;
+    position: absolute;
+    bottom: 128px;
+    border-radius: 5px;
+    transition: all 0.5s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 1.5em;
+}
+
+.weight-left { left: 80px; }
+.weight-right { right: 80px; }
+
+/* ----------------------------
+   EXPERIMENTO: CIRCUITO ELÉCTRICO
+-----------------------------*/
+.circuit {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 40px;
+}
+
+/* Batería */
+.battery {
+    width: 80px;
+    height: 120px;
+    background: linear-gradient(to right, #333 60%, #ff6b6b 60%);
+    border-radius: 10px;
+    position: relative;
+}
+
+/* Símbolo positivo */
+.battery::before {
+    content: '+';
+    position: absolute;
+    top: -25px;
+    right: 10px;
+    color: #333;
+    font-size: 2em;
+    font-weight: bold;
+}
+
+/* Cable */
+.wire {
+    width: 100px;
+    height: 5px;
+    background: #f4a460;
+    position: relative;
+}
+
+/* Bombilla */
+.bulb-container {
+    width: 100px;
+    height: 100px;
+    position: relative;
+}
+
+/* Bombilla apagada */
+.bulb {
+    width: 80px;
+    height: 80px;
+    background: #ffd93d;
+    border-radius: 50%;
+    opacity: 0.3;
+    transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+/* Bombilla encendida */
+.bulb.powered {
+    opacity: 1;
+    box-shadow: 0 0 60px #ffd93d;
+    animation: glow 1s infinite;
+}
+
+/* Efecto de brillo */
+@keyframes glow {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* ----------------------------
+   EXPERIMENTO: FRICCIÓN
+-----------------------------*/
+.friction-track {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Pista de prueba */
+.track {
+    height: 80px;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Pista lisa */
+.smooth-track {
+    background: linear-gradient(to right, #87ceeb, #4fc3f7);
+}
+
+/* Pista rugosa */
+.rough-track {
+    background: linear-gradient(to right, #8d6e63, #5d4037);
+}
+
+/* Auto */
+.car {
+    width: 60px;
+    height: 40px;
+    background: #ff6b6b;
+    position: absolute;
+    left: 10px;
+    top: 20px;
+    border-radius: 10px;
+    transition: left 3s;
+}
+
+.car::before {
+    content: '🏎️';
+    font-size: 2em;
+    position: absolute;
+    top: -10px;
+    left: 5px;
+}
+
+/* ----------------------------
+   EXPERIMENTO: ENERGÍA (PÉNDULO)
+-----------------------------*/
+.pendulum-container {
+    height: 300px;
+    position: relative;
+    background: linear-gradient(to bottom, #e3f2fd, #bbdefb);
+    border-radius: 15px;
+}
+
+/* Cuerda del péndulo */
+.pendulum-string {
+    width: 2px;
+    height: 150px;
+    background: #333;
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform-origin: top center;
+    animation: swing 2s ease-in-out infinite;
+}
+
+/* Bola del péndulo */
+.pendulum-ball {
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle at 30% 30%, #4dabf7, #1976d2);
+    border-radius: 50%;
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Movimiento oscilante */
+@keyframes swing {
+    0%, 100% { transform: rotate(-30deg); }
+    50% { transform: rotate(30deg); }
+}
+
+/* ----------------------------
+   CAJAS DE INFORMACIÓN / TEXTO
+-----------------------------*/
+.info-box {
+    background: linear-gradient(135deg, #e3f2fd, #fff);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    border-left: 5px solid #667eea;
+    font-size: 1.1em;
+}
+
+/* ----------------------------
+   QUIZ DE PREGUNTAS
+-----------------------------*/
+.quiz-option {
+    background: #f0f0f0;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 3px solid transparent;
+}
+
+/* Efectos de hover y respuesta */
+.quiz-option:hover {
+    background: #e0e0e0;
+    transform: translateX(10px);
+}
+
+.quiz-option.correct {
+    background: #c8e6c9;
+    border-color: #4caf50;
+}
+
+.quiz-option.wrong {
+    background: #ffcdd2;
+    border-color: #f44336;
+}
+
+/* ----------------------------
+   PARTÍCULAS DECORATIVAS
+-----------------------------*/
+.particle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ffd93d;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float 3s infinite;
+}
+
+/* Movimiento de las partículas flotantes */
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-100px) rotate(180deg); }
+}

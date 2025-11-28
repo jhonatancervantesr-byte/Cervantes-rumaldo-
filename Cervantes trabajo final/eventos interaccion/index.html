@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<title>Registros</title>
+
+	<style>
+		body {
+			font-family: Poppins, Arial, sans-serif;
+			background: linear-gradient(135deg, #4E54C8, #8F94FB);
+			margin: 0;
+			padding: 0;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			height: 100vh;
+		}
+
+		.form-card {
+			background: #fff;
+			width: 380px;
+			padding: 30px;
+			border-radius: 18px;
+			box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+			animation: fadeIn 0.6s ease;
+		}
+
+		@keyframes fadeIn {
+			from { opacity: 0; transform: translateY(20px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+
+		h2 {
+			text-align: center;
+			color: #333;
+			margin-bottom: 25px;
+		}
+
+		.input-group {
+			margin-bottom: 20px;
+		}
+
+		label {
+			font-size: 15px;
+			color: #555;
+			display: block;
+			margin-bottom: 5px;
+		}
+
+		input {
+			width: 100%;
+			padding: 12px;
+			border: 2px solid #ddd;
+			border-radius: 10px;
+			font-size: 15px;
+			transition: .3s;
+		}
+
+		input:focus {
+			border-color: #4E54C8;
+			outline: none;
+			box-shadow: 0 0 8px rgba(78,84,200,0.4);
+		}
+
+		button {
+			width: 100%;
+			padding: 12px;
+			font-size: 16px;
+			border: none;
+			border-radius: 10px;
+			background: #4E54C8;
+			color: white;
+			cursor: pointer;
+			transition: 0.3s;
+		}
+
+		button:hover {
+			background: #353a9c;
+			transform: translateY(-2px);
+		}
+
+		#Reg {
+			margin-top: 20px;
+			padding: 15px;
+			background: #fff;
+			border-radius: 12px;
+			box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+			width: 380px;
+			color: #333;
+		}
+	</style>
+
+</head>
+<body>
+
+	<div class="form-card">
+		<h2>Registro de Datos</h2>
+
+		<div class="input-group">
+			<label for="datoNombre">Nombre</label>
+			<input id="datoNombre" type="text" placeholder="Ingrese su nombre">
+		</div>
+
+		<div class="input-group">
+			<label for="datoEdad">Edad</label>
+			<input id="datoEdad" type="text" placeholder="Ingrese su edad">
+		</div>
+
+		<div class="input-group">
+			<label for="datoEstatura">Estatura</label>
+			<input id="datoEstatura" type="text" placeholder="Ingrese su estatura">
+		</div>
+
+		<button onclick="guardarDatos()">Guardar y mostrar</button>
+	</div>
+
+	<div id="Reg">
+		<h3>Datos Registrados:</h3>
+	</div>
+
+	<script src="script.js"></script>
+
+</body>
+</html>

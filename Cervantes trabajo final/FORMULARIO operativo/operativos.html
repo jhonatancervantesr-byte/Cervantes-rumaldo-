@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario Operativos</title>
+  <link rel="stylesheet" href="operativos.css">
+</head>
+<body>
+  <div class="formulario">
+    <h2>Formulario de Operativos</h2>
+    <form id="operativosForm">
+
+      <label>Nombre completo *</label>
+      <input type="text" name="nombre" required placeholder="Tu nombre y apellido">
+
+      <label>Email *</label>
+      <input type="email" name="email" required placeholder="ejemplo@empresa.com">
+
+      <label>Área / Departamento *</label>
+      <input type="text" name="departamento" required placeholder="Ejemplo: Producción, Calidad, Seguridad...">
+
+      <label>Tipo de solicitud *</label>
+      <select name="tipo" required>
+        <option value="">Selecciona…</option>
+        <option value="Capacitación">Certificación de capacitación</option>
+        <option value="Inspección de seguridad">Inspección de seguridad</option>
+        <option value="Cambio de documentos">Solicitud de cambio de documentos</option>
+        <option value="Garantía de calidad">Variación de garantía de calidad</option>
+        <option value="Otro">Otro</option>
+      </select>
+
+      <label>Fecha programada (si aplica)</label>
+      <input type="date" name="fecha">
+
+      <label>Descripción / Detalles *</label>
+      <textarea name="descripcion" required placeholder="Escribe los detalles de la solicitud..."></textarea>
+
+      <label>Adjuntar archivo (opcional)</label>
+      <input type="file" name="archivo">
+
+      <button type="submit">Enviar</button>
+    </form>
+
+    <div class="mensaje" id="mensajeExito">✅ ¡Tu solicitud operativa fue enviada!</div>
+  </div>
+
+  <script>
+    const form = document.getElementById("operativosForm");
+    const mensaje = document.getElementById("mensajeExito");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const datos = Object.fromEntries(new FormData(form).entries());
+      console.log("Datos enviados:", datos);
+      mensaje.style.display = "block";
+      setTimeout(() => { mensaje.style.display = "none"; }, 3000);
+      form.reset();
+    });
+  </script>
+</body>
+</html>

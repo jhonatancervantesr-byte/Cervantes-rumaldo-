@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario de Registro</title>
+  <link rel="stylesheet" href="registro.css">
+</head>
+<body>
+  <div class="formulario">
+    <h2>Registro</h2>
+    <form id="registroForm">
+      <label>Nombre completo *</label>
+      <input type="text" name="nombre" required placeholder="Tu nombre y apellido">
+
+      <label>Email *</label>
+      <input type="email" name="email" required placeholder="ejemplo@correo.com">
+
+      <label>Contraseña *</label>
+      <input type="password" name="password" required minlength="8" placeholder="Mínimo 8 caracteres">
+
+      <label>Empresa / Organización</label>
+      <input type="text" name="empresa" placeholder="Opcional">
+
+      <label>País</label>
+      <input type="text" name="pais" placeholder="Ejemplo: Perú">
+
+      <label>Plan</label>
+      <select name="plan">
+        <option value="Básico">Básico</option>
+        <option value="Pro">Pro</option>
+        <option value="Enterprise">Enterprise</option>
+      </select>
+
+      <div class="checkbox">
+        <input type="checkbox" id="tyc" required>
+        <label for="tyc">Acepto los Términos y Condiciones *</label>
+      </div>
+
+      <button type="submit">Registrarse</button>
+    </form>
+    <div class="mensaje" id="mensajeExito">✅ ¡Registro completado con éxito!</div>
+  </div>
+
+  <script>
+    const form = document.getElementById("registroForm");
+    const mensaje = document.getElementById("mensajeExito");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const datos = Object.fromEntries(new FormData(form).entries());
+      console.log("Datos enviados:", datos);
+      mensaje.style.display = "block";
+      setTimeout(() => { mensaje.style.display = "none"; }, 3000);
+      form.reset();
+    });
+  </script>
+</body>
+</html>

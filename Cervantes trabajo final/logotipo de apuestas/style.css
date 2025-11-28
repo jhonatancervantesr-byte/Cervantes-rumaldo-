@@ -1,0 +1,542 @@
+.jorgito-img {
+    max-width: 300px;
+    border-radius: 50%;
+    border: 5px solid gold;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Animación flotante */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+
+
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+             /* Fondo con imagen */
+            background-image: url("img.misterbi.jpg"); /* cambia por tu imagen */
+            background-size: cover;   /* Ajusta para cubrir toda la pantalla */
+            background-position: center;
+            background-attachment: fixed; /* Hace que el fondo quede fijo al hacer scroll */
+        }
+
+        /* Header/Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            background: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #8b5cf6;
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, #a5f3fc, #c4b5fd);
+            color: #333;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #4c1d95 0%, #5b21b6 50%, #6d28d9 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 120px 50px 50px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(139, 92, 246, 0.1) 35px, rgba(139, 92, 246, 0.1) 70px);
+            opacity: 0.3;
+        }
+
+        .bats {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 100px;
+            opacity: 0.2;
+            font-size: 30px;
+            letter-spacing: 40px;
+            color: rgba(0, 0, 0, 0.3);
+        }
+
+        .candles {
+            position: absolute;
+            display: flex;
+            gap: 20px;
+        }
+
+        .candles.left {
+            left: 50px;
+            top: 100px;
+        }
+
+        .candles.right {
+            right: 50px;
+            top: 100px;
+        }
+
+        .candle {
+            width: 15px;
+            height: 80px;
+            background: linear-gradient(to bottom, #ef4444 0%, #dc2626 50%, #b91c1c 100%);
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 20px;
+            background: radial-gradient(ellipse at center, #fbbf24 0%, #f59e0b 50%, #ef4444 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 2s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+            50% { transform: translateX(-50%) scale(1.1, 0.9); opacity: 0.8; }
+        }
+
+        .palm-leaves {
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.3;
+            color: #fbbf24;
+        }
+
+        .palm-leaves.left {
+            left: 200px;
+            top: 200px;
+            transform: rotate(-20deg);
+        }
+
+        .palm-leaves.right {
+            right: 200px;
+            top: 200px;
+            transform: rotate(20deg);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .hero-image {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+        }
+
+        .hero-text h1 {
+            font-size: 72px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-text p {
+            color: white;
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            color: #a5f3fc;
+            font-weight: bold;
+            font-size: 32px;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #a5f3fc, #c4b5fd);
+            color: #333;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Trust Section */
+        .trust-section {
+            background: linear-gradient(180deg, #6d28d9 0%, #7c3aed 100%);
+            padding: 80px 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .trust-card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .trust-content {
+            flex: 1;
+            padding-right: 50px;
+        }
+
+        .trust-content h2 {
+            font-size: 56px;
+            color: #a855f7;
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .trust-subtitle {
+            font-size: 20px;
+            color: #a855f7;
+            margin-bottom: 30px;
+        }
+
+        .trust-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-outline {
+            padding: 15px 35px;
+            border: 2px solid #a855f7;
+            background: transparent;
+            color: #a855f7;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: #a855f7;
+            color: white;
+        }
+
+        .btn-gradient {
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #a5f3fc, #c4b5fd);
+            border: none;
+            color: #333;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .trust-prizes {
+            position: relative;
+            width: 400px;
+            height: 400px;
+        }
+
+        .prize-circle {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .prize-circle:hover {
+            transform: scale(1.1);
+        }
+
+        .prize-circle .prize-icon {
+            font-size: 60px;
+        }
+
+        /* Subscription Section */
+        .subscription-section {
+            background: linear-gradient(180deg, #7c3aed 0%, #8b5cf6 100%);
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .subscription-header {
+            margin-bottom: 80px;
+        }
+
+        .subscription-header h2 {
+            font-size: 56px;
+            color: white;
+            margin-bottom: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-style: italic;
+        }
+
+        .subscription-header p {
+            font-size: 22px;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .btn-subscribe {
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #a5f3fc, #c4b5fd);
+            border: none;
+            color: #333;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: absolute;
+            top: 50px;
+            right: 50px;
+        }
+
+        .btn-subscribe:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .benefits-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .benefit-card {
+            background: rgba(109, 40, 217, 0.6);
+            border-radius: 25px;
+            padding: 40px 30px;
+            width: 300px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            background: rgba(109, 40, 217, 0.8);
+        }
+
+        .benefit-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+        }
+
+        .benefit-card h3 {
+            color: white;
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .expand-btn {
+            background: rgba(139, 92, 246, 0.5);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        .expand-btn:hover {
+            background: rgba(139, 92, 246, 0.8);
+            transform: rotate(180deg);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 100px 20px 50px;
+            }
+
+            .hero-text h1 {
+                font-size: 42px;
+            }
+
+            .highlight {
+                font-size: 24px;
+            }
+
+            .candles {
+                display: none;
+            }
+
+            .palm-leaves {
+                font-size: 60px;
+            }
+
+            .trust-card {
+                flex-direction: column;
+                padding: 30px;
+            }
+
+            .trust-content {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+
+            .trust-content h2 {
+                font-size: 36px;
+            }
+
+            .trust-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .trust-prizes {
+                width: 300px;
+                height: 300px;
+            }
+
+            .prize-circle {
+                width: 100px;
+                height: 100px;
+            }
+
+            .prize-circle .prize-icon {
+                font-size: 40px;
+            }
+
+            .subscription-header h2 {
+                font-size: 36px;
+            }
+
+            .btn-subscribe {
+                position: static;
+                margin-top: 20px;
+            }
+
+            .benefit-card {
+                width: 100%;
+                max-width: 350px;
+            }
+        }

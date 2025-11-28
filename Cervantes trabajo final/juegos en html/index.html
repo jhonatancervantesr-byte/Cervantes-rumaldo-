@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌎 Mundo Interactivo - Diversión y Aprendizaje</title>
+<style>
+    body {
+        font-family: "Comic Sans MS", sans-serif;
+        background: linear-gradient(135deg, #ffecd2, #fcb69f);
+        text-align: center;
+        margin: 0;
+    }
+
+    h1 {
+        background: #ff7043;
+        color: white;
+        padding: 15px;
+        margin: 0;
+    }
+
+    nav {
+        background: #ffab40;
+        padding: 10px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav button {
+        background: white;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    nav button:hover {
+        background: #ffd54f;
+    }
+
+    section {
+        background: white;
+        width: 85%;
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        display: none; /* Ocultar todos los juegos por defecto */
+    }
+
+    button {
+        background: #2196f3;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 8px;
+    }
+
+    button:hover {
+        background: #1769aa;
+    }
+
+    /* 🎮 Juego 1 */
+    #juego {
+        height: 200px;
+        background: #c8e6c9;
+        position: relative;
+        overflow: hidden;
+    }
+
+    #personaje {
+        width: 80px;
+        height: 80px;
+        background: url('https://i.imgur.com/xC2K7bL.png') no-repeat center/cover;
+        position: absolute;
+        bottom: 0;
+        left: 10px;
+        transition: 0.3s;
+    }
+
+    /* 🎯 Juego 2 */
+    #juego2 {
+        position: relative;
+        height: 250px;
+        background: #d1f7ff;
+        overflow: hidden;
+    }
+
+    #moneda {
+        width: 50px;
+        height: 50px;
+        background: url('https://i.imgur.com/oS8XOVh.png') no-repeat center/cover;
+        position: absolute;
+        top: 100px;
+        left: 100px;
+        cursor: pointer;
+    }
+
+    /* 🧠 Juego 3 */
+    #memoria {
+        display: grid;
+        grid-template-columns: repeat(4, 80px);
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .carta {
+        width: 80px;
+        height: 80px;
+        background: #ffe082;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* 🎲 Juego 4 */
+    #resultado {
+        font-weight: bold;
+        color: #333;
+        margin-top: 10px;
+    }
+
+    /* Mostrar solo la sección activa */
+    .visible {
+        display: block;
+        animation: aparecer 0.5s ease-in;
+    }
+
+    @keyframes aparecer {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+</style>
+</head>
+<body>
+
+<h1>🌎 Mundo Interactivo - Diversión y Aprendizaje</h1>
+
+<!-- Menú principal -->
+<nav>
+    <button onclick="mostrarJuego('juego1')">🎮 El Chavito Aventura</button>
+    <button onclick="mostrarJuego('juego2')">🎯 Atrapa la Moneda</button>
+    <button onclick="mostrarJuego('juego3')">🧠 Memoria</button>
+    <button onclick="mostrarJuego('juego4')">🎲 Adivina el Número</button>
+</nav>
+
+<!-- 🎮 Juego 1 -->
+<section id="juego1">
+    <h2>🎮 El Chavito Aventura</h2>
+    <p>Nivel actual: <span id="nivel1">1</span></p>
+    <div id="juego">
+        <div id="personaje"></div>
+    </div>
+    <button id="btnMover">Mover personaje</button>
+</section>
+
+<!-- 🎯 Juego 2 -->
+<section id="juego2">
+    <h2>🎯 Atrapa la Moneda</h2>
+    <p>Puntaje: <span id="puntaje">0</span> | Nivel: <span id="nivel2">1</span></p>
+    <div id="juego2div">
+        <div id="moneda"></div>
+    </div>
+</section>
+
+<!-- 🧠 Juego 3 -->
+<section id="juego3">
+    <h2>🧠 Juego de Memoria</h2>
+    <p>Nivel: <span id="nivel3">1</span></p>
+    <div id="memoria"></div>
+</section>
+
+<!-- 🎲 Juego 4 -->
+<section id="juego4">
+    <h2>🎲 Adivina el Número</h2>
+    <p>Nivel: <span id="nivel4">1</span></p>
+    <p>Adivina un número entre 1 y <span id="maxNum">20</span></p>
+    <input type="number" id="numero" placeholder="Tu número">
+    <button onclick="adivinar()">Probar</button>
+    <div id="resultado"></div>
+</section>
+
+<script>
+// 🌟 Mostrar juegos según el menú
+function mostrarJuego(id) {
+    document.querySelectorAll("section").forEach(s => s.classList.remove("visible"));
+    document.getElementById(id).classList.add("visible");
+}
+
+// 🎮 Juego 1
+let personaje = document.getElementById("personaje");
+let pos = 10;
+let nivel1 = 1;
+document.getElementById("btnMover").onclick = function() {
+    pos += 50;
+    if (pos > 400) {
+        pos = 10;
+        nivel1++;
+        document.getElementById("nivel1").innerText = nivel1;
+        alert("¡Subiste al nivel " + nivel1 + "!");
+    }
+    personaje.style.left = pos + "px";
+};
+
+// 🎯 Juego 2
+let moneda = document.getElementById("moneda");
+let puntaje = 0;
+let nivel2 = 1;
+let velocidad = 2000;
+
+moneda.onclick = function() {
+    puntaje++;
+    document.getElementById("puntaje").innerText = puntaje;
+    if (puntaje % 5 === 0) {
+        nivel2++;
+        document.getElementById("nivel2").innerText = nivel2;
+        velocidad -= 200;
+        alert("¡Nivel " + nivel2 + "! Las monedas se moverán más rápido!");
+        clearInterval(timer);
+        timer = setInterval(moverMoneda, velocidad);
+    }
+    moverMoneda();
+};
+
+function moverMoneda() {
+    let x = Math.random() * 200 + 50;
+    let y = Math.random() * 150 + 50;
+    moneda.style.left = x + "px";
+    moneda.style.top = y + "px";
+}
+
+let timer = setInterval(moverMoneda, velocidad);
+
+// 🧠 Juego 3
+const memoriaDiv = document.getElementById("memoria");
+let nivel3 = 1;
+let emojis = ["🍎","🍌","🍒","🍉","🍇","🥝"];
+let volteadas = [];
+
+function iniciarMemoria() {
+    memoriaDiv.innerHTML = "";
+    let cantidad = 4 + nivel3 * 2;
+    let conjunto = emojis.concat(emojis).slice(0, cantidad);
+    conjunto.sort(() => Math.random() - 0.5);
+    conjunto.forEach(emoji => {
+        let carta = document.createElement("div");
+        carta.classList.add("carta");
+        carta.dataset.valor = emoji;
+        carta.innerText = "❓";
+        carta.onclick = () => voltearCarta(carta);
+        memoriaDiv.appendChild(carta);
+    });
+}
+
+function voltearCarta(carta) {
+    if (volteadas.length < 2 && !volteadas.includes(carta)) {
+        carta.innerText = carta.dataset.valor;
+        volteadas.push(carta);
+        if (volteadas.length === 2) verificarCartas();
+    }
+}
+
+function verificarCartas() {
+    let [c1, c2] = volteadas;
+    if (c1.dataset.valor === c2.dataset.valor) {
+        c1.style.background = "#81c784";
+        c2.style.background = "#81c784";
+        setTimeout(() => {
+            if ([...document.querySelectorAll('.carta')].every(c => c.innerText !== "❓")) {
+                nivel3++;
+                document.getElementById("nivel3").innerText = nivel3;
+                alert("¡Ganaste el nivel " + (nivel3 - 1) + "!");
+                iniciarMemoria();
+            }
+        }, 500);
+    } else {
+        setTimeout(() => {
+            c1.innerText = "❓";
+            c2.innerText = "❓";
+        }, 700);
+    }
+    volteadas = [];
+}
+iniciarMemoria();
+
+// 🎲 Juego 4
+let nivel4 = 1;
+let maxNum = 20;
+let secreto = Math.floor(Math.random() * maxNum) + 1;
+
+function adivinar() {
+    let num = parseInt(document.getElementById("numero").value);
+    let res = document.getElementById("resultado");
+
+    if (num === secreto) {
+        res.innerText = "🎉 ¡Correcto! Era " + secreto;
+        nivel4++;
+        document.getElementById("nivel4").innerText = nivel4;
+        maxNum += 10;
+        document.getElementById("maxNum").innerText = maxNum;
+        secreto = Math.floor(Math.random() * maxNum) + 1;
+        alert("Subiste al nivel " + nivel4 + "! Nuevo rango: 1-" + maxNum);
+    } else if (num < secreto) {
+        res.innerText = "🔼 Es mayor que " + num;
+    } else {
+        res.innerText = "🔽 Es menor que " + num;
+    }
+}
+</script>
+
+</body>
+</html>

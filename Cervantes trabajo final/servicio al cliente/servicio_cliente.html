@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario de Servicio al Cliente</title>
+  <link rel="stylesheet" href="servicio_cliente.css">
+</head>
+<body>
+  <div class="formulario">
+    <h2>Servicio al Cliente</h2>
+    <form id="servicioForm">
+      
+      <label>Nombre completo *</label>
+      <input type="text" name="nombre" required placeholder="Tu nombre y apellido">
+
+      <label>Email *</label>
+      <input type="email" name="email" required placeholder="ejemplo@correo.com">
+
+      <label>Tipo de solicitud *</label>
+      <select name="tipo" required>
+        <option value="">Selecciona…</option>
+        <option value="Garantía">Garantía</option>
+        <option value="Petición de servicio">Petición de servicio</option>
+        <option value="Encuesta">Encuesta</option>
+        <option value="Incidente">Reporte de incidente</option>
+        <option value="Otro">Otro</option>
+      </select>
+
+      <label>Descripción *</label>
+      <textarea name="descripcion" required placeholder="Describe tu solicitud o problema..."></textarea>
+
+      <label>Adjuntar archivo (opcional)</label>
+      <input type="file" name="archivo">
+
+      <button type="submit">Enviar solicitud</button>
+    </form>
+
+    <div class="mensaje" id="mensajeExito">✅ ¡Tu solicitud fue enviada con éxito!</div>
+  </div>
+
+  <script>
+    const form = document.getElementById("servicioForm");
+    const mensaje = document.getElementById("mensajeExito");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const datos = Object.fromEntries(new FormData(form).entries());
+      console.log("Datos enviados:", datos);
+      mensaje.style.display = "block";
+      setTimeout(() => { mensaje.style.display = "none"; }, 3000);
+      form.reset();
+    });
+  </script>
+</body>
+</html>

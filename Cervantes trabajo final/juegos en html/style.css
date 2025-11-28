@@ -1,0 +1,108 @@
+ body {
+        font-family: 'Comic Sans MS', sans-serif;
+        background: linear-gradient(135deg, #ffecd2, #fcb69f);
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        background: #ff6f61;
+        color: white;
+        padding: 15px;
+        margin: 0;
+    }
+
+    section {
+        background: #fff;
+        margin: 20px auto;
+        padding: 20px;
+        width: 85%;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    /* 🎮 Juego 1: El Chavito */
+    #juego {
+        height: 200px;
+        background: #b2ff9e;
+        position: relative;
+        overflow: hidden;
+    }
+
+    #personaje {
+        width: 80px;
+        height: 80px;
+        background: url('https://i.imgur.com/xC2K7bL.png') no-repeat center/cover;
+        position: absolute;
+        bottom: 0;
+        left: 10px;
+        transition: 0.3s;
+    }
+
+    #btnMover {
+        background: #ff9800;
+        border: none;
+        padding: 10px 15px;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    /* 🎯 Juego 2: Atrapa la Moneda */
+    #juego2 {
+        position: relative;
+        height: 250px;
+        background: #d1f7ff;
+        overflow: hidden;
+    }
+
+    #moneda {
+        width: 50px;
+        height: 50px;
+        background: url('https://i.imgur.com/oS8XOVh.png') no-repeat center/cover;
+        position: absolute;
+        top: 100px;
+        left: 100px;
+        cursor: pointer;
+    }
+
+    /* 🧠 Juego 3: Memoria */
+    #memoria {
+        display: grid;
+        grid-template-columns: repeat(4, 80px);
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .carta {
+        width: 80px;
+        height: 80px;
+        background: #ffcc80;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* 🎲 Juego 4: Adivina el número */
+    #resultado {
+        font-weight: bold;
+        color: #333;
+        margin-top: 10px;
+    }
+
+    input, button {
+        margin: 5px;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 6px;
+    }
+
+    button {
+        cursor: pointer;
+        background: #0078ff;
+        color: white;
+    }

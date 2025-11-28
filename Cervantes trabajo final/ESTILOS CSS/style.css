@@ -1,0 +1,56 @@
+/* Estilos externos para sección 3 y el header */
+.JCR_header_externo {
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  text-align: center;
+  padding: 30px;
+  color: #f8fafc;
+  border-bottom: 4px solid #1e3a8a;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.JCR_seccion_externa {
+  background: linear-gradient(135deg, #c084fc, #a78bfa);
+  color: white;
+  font-family: 'Verdana';
+  text-align: center;
+  padding: 30px;
+  border-radius: 12px;
+  margin: 20px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+/* Estilo externo del formulario */
+.JCR_formulario {
+  margin: 30px auto;
+  max-width: 500px;
+  background-color: #f3f4f6;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+/* Tema claro y oscuro */
+body.JCR_tema_claro {
+  background-color: #f9fafb;
+  color: #1f2937;
+  transition: 0.4s ease;
+}
+
+body.JCR_tema_oscuro {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  transition: 0.4s ease;
+}
+
+body.JCR_tema_oscuro .JCR_formulario {
+  background-color: #1e293b;
+  color: #f8fafc;
+}
+
+body.JCR_tema_oscuro .JCR_header_externo {
+  background: linear-gradient(135deg, #1e3a8a, #4f46e5);
+}
+
+body.JCR_tema_oscuro .JCR_seccion_externa {
+  background: linear-gradient(135deg, #6d28d9, #4c1d95);
+}

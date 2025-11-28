@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Proyectos</title>
+
+    <style>
+        /* FUENTE */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+            animation: fondoAnimado 10s infinite alternate ease-in-out;
+        }
+
+        @keyframes fondoAnimado {
+            0% { background: linear-gradient(135deg, #3a7bd5, #00d2ff); }
+            100% { background: linear-gradient(135deg, #4b79a1, #283e51); }
+        }
+
+        h1{
+            text-align:center;
+            padding:20px;
+            margin: 0;
+            color: white;
+            font-size: 28px;
+            letter-spacing: 1px;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            animation: aparecer 1s ease;
+        }
+
+        @keyframes aparecer {
+            from {opacity: 0; transform: translateY(-15px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* CONTENEDOR GENERAL */
+        .panel {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* TARJETAS IZQUIERDA */
+        .contenedor {
+            width: 330px;
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            backdrop-filter: blur(8px);
+        }
+
+   .tarjeta {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    transition: 0.35s ease;
+    font-weight: 500;
+    border-left: 6px solid #3a7bd5;
+
+    /* nuevo */
+    color: #333;
+}
+
+.tarjeta:hover {
+    transform: translateX(8px) scale(1.05);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+
+    /* NUEVO COLOR AL PASAR */
+    background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+    color: white;
+    border-left: 6px solid #ffffff;
+}
+
+
+        /* CONTENEDOR IFRAME */
+        #visor {
+            flex: 1;
+            height: 100%;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: inset 0 0 25px rgba(0,0,0,0.3);
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+            animation: deslizar 0.5s ease;
+        }
+
+        @keyframes deslizar {
+            from {opacity: 0; transform: translateX(40px);}
+            to {opacity: 1; transform: translateX(0);}
+        }
+
+    </style>
+</head>
+<body>
+
+<h1>PORTAFOLIO DE AUDITORÍA WEB</h1>
+
+<div class="panel">
+
+    <!-- TARJETAS IZQUIERDA -->
+    <div class="contenedor">
+
+        <div class="tarjeta" onclick="cargar('ESTILOS CSS/index.html')">CERVANTES CSS</div>
+        <div class="tarjeta" onclick="cargar('eventos interaccion/index.html')">Eventos Interacción</div>
+        <div class="tarjeta" onclick="cargar('formulario contacto/contacto.html')">Formulario Contacto</div>
+        <div class="tarjeta" onclick="cargar('formulario de registro/registro.html')">Formulario Registro</div>
+        <div class="tarjeta" onclick="cargar('FORMULARIO operativo/operativos.html')">Form. Operativos</div>
+        <div class="tarjeta" onclick="cargar('formulario producto/producto.html')">Productos</div>
+        <div class="tarjeta" onclick="cargar('formulario recursos humanos/recursos_humanos.html')">Recursos Humanos</div>
+        <div class="tarjeta" onclick="cargar('fud formularios/index.html')">FUD Formularios</div>
+        <div class="tarjeta" onclick="cargar('html interaccion/index.html')">HTML Interacción</div>
+        <div class="tarjeta" onclick="cargar('juegos en html/index.html')">Juegos HTML</div>
+        <div class="tarjeta" onclick="cargar('logotipo de apuestas/logo.html')">Logo Apuestas</div>
+        <div class="tarjeta" onclick="cargar('paginadefisica/index.html')">Página Física</div>
+        <div class="tarjeta" onclick="cargar('portaforlio profesional/index.html')">Portafolio Profesional</div>
+        <div class="tarjeta" onclick="cargar('servicio al cliente/servicio_cliente.html')">Servicio al Cliente</div>
+
+    </div>
+
+    <!-- IFRAME DERECHA -->
+    <div id="visor">
+        <iframe id="iframe"></iframe>
+    </div>
+
+</div>
+
+<script>
+function cargar(ruta) {
+    document.getElementById("iframe").src = ruta;
+}
+</script>
+
+</body>
+</html>

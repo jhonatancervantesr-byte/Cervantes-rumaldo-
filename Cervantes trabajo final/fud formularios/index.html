@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora científica</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --panel:#0b1220;
+      --accent:#7c3aed; /* morado */
+      --glass: rgba(255,255,255,0.04);
+      --muted: rgba(255,255,255,0.6);
+      --danger:#ef4444;
+      --success:#22c55e;
+      --shadow: 0 8px 30px rgba(2,6,23,0.7);
+      font-family: Inter, Roboto, "Segoe UI", Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#08101a 60%);color:#e6eef8}
+    .wrap{
+      min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px;
+    }
+    .calculator{
+      width:420px;max-width:96vw;background:linear-gradient(180deg,var(--panel),#07101a);
+      border-radius:18px;padding:20px;box-shadow:var(--shadow);backdrop-filter: blur(8px);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .header{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#2dd4bf);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:18px;box-shadow:0 6px 18px rgba(124,58,237,0.18);
+    }
+    .title{font-size:14px;font-weight:600}
+    .subtitle{font-size:11px;color:var(--muted);margin-top:-2px}
+
+    .screen{
+      background:var(--glass);border-radius:12px;padding:14px;min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:8px;margin-bottom:14px;position:relative;overflow:hidden
+    }
+    .expr{font-size:14px;color:var(--muted);word-wrap:break-word;min-height:20px}
+    .result{font-size:28px;font-weight:700;text-align:right}
+
+    .kbd{
+      display:grid;grid-template-columns:repeat(6,1fr);gap:10px;
+    }
+    button.key{
+      background:transparent;border:1px solid rgba(255,255,255,0.04);padding:12px;border-radius:10px;color:#e6eef8;font-weight:600;font-size:14px;cursor:pointer;transition:all .14s;backdrop-filter: blur(4px);
+    }
+    button.key:active{transform:translateY(1px) scale(.998)}
+
+    /* special keys */
+    .key--accent{background:linear-gradient(135deg,var(--accent),#4c1d95);box-shadow:0 6px 18px rgba(124,58,237,0.16);border:0}
+    .key--secondary{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04)}
+    .key--danger{background:linear-gradient(135deg,var(--danger),#b91c1c);border:0}
+    .key--wide{grid-column:span 2}
+    .small{font-size:12px;opacity:0.9}
+
+    .footer{margin-top:12px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+
+    /* responsive */
+    @media (max-width:520px){
+      .calculator{width:100%;padding:16px;border-radius:14px}
+      .kbd{grid-template-columns:repeat(5,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="calculator" role="application" aria-label="Calculadora científica">
+      <div class="header">
+        <div class="brand">
+          <div class="logo">SC</div>
+          <div>
+            <div class="title">Calculadora Científica</div>
+            <div class="subtitle">Diseño moderno • Compatible con teclado</div>
+          </div>
+        </div>
+        <div class="meta small">Sublime Text • HTML/CSS/JS</div>
+      </div>
+
+      <div class="screen" id="screen">
+        <div class="expr" id="expression">0</div>
+        <div class="result" id="result">0</div>
+      </div>
+
+      <div class="kbd" id="keyboard">
+        <!-- Row 1 -->
+        <button class="key key--secondary" data-key="sin">sin</button>
+        <button class="key key--secondary" data-key="cos">cos</button>
+        <button class="key key--secondary" data-key="tan">tan</button>
+        <button class="key key--secondary" data-key="ln">ln</button>
+        <button class="key key--secondary" data-key="log">log</button>
+        <button class="key key--danger" data-key="clear">C</button>
+
+        <!-- Row 2 -->
+        <button class="key" data-key="(">(</button>
+        <button class="key" data-key=")">)</button>
+        <button class="key" data-key="^">^</button>
+        <button class="key" data-key="sqrt">√</button>
+        <button class="key" data-key="!">n!</button>
+        <button class="key key--danger" data-key="del">DEL</button>
+
+        <!-- Row 3 -->
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <button class="key" data-key="/">÷</button>
+        <button class="key" data-key="%">%</button>
+        <button class="key key--accent" data-key="pi">π</button>
+
+        <!-- Row 4 -->
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key" data-key="*">×</button>
+        <button class="key" data-key="exp">e^x</button>
+        <button class="key key--accent" data-key="e">e</button>
+
+        <!-- Row 5 -->
+        <button class="key" data-key="1">1</button>
+        <button class="key" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key" data-key="-">−</button>
+        <button class="key" data-key="ans">ANS</button>
+        <button class="key key--secondary" data-key="mplus">M+</button>
+
+        <!-- Row 6 -->
+        <button class="key" data-key="0">0</button>
+        <button class="key" data-key=".">.</button>
+        <button class="key key--wide key--accent" data-key="equals">=</button>
+        <button class="key" data-key="+">+</button>
+        <button class="key key--secondary" data-key="mrc">MRC</button>
+      </div>
+
+      <div class="footer">
+        <div>Soporte: teclas numéricas, Enter (=), Backspace (DEL)</div>
+        <div class="small">Hecho en Sublime Text</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const exprEl = document.getElementById('expression');
+      const resEl = document.getElementById('result');
+      const keyboard = document.getElementById('keyboard');
+
+      let expression = '';
+      let lastAnswer = 0;
+      let memory = 0;
+
+      function updateScreen(){
+        exprEl.textContent = expression || '0';
+        try{
+          const r = safeEval(expression);
+          resEl.textContent = (r===undefined || r===null || isNaN(r)) ? '—' : formatNumber(r);
+        }catch(e){
+          resEl.textContent = 'Error';
+        }
+      }
+
+      function push(token){
+        if(token === 'clear'){
+          expression = '';
+        } else if(token === 'del'){
+          expression = expression.slice(0,-1);
+        } else if(token === 'equals'){
+          try{
+            const value = safeEval(expression);
+            lastAnswer = value;
+            resEl.textContent = formatNumber(value);
+            expression = String(value);
+          }catch(e){
+            resEl.textContent = 'Error';
+          }
+        } else if(token === 'ans'){
+          expression += String(lastAnswer);
+        } else if(token === 'mplus'){
+          const v = safeEval(expression);
+          if(!isNaN(v)) memory += v;
+        } else if(token === 'mrc'){
+          // recall once, clear on second press
+          expression += String(memory);
+          memory = 0;
+        } else if(token === 'pi'){
+          expression += 'pi';
+        } else if(token === 'e'){
+          expression += 'e';
+        } else if(token === 'sqrt'){
+          expression += 'sqrt(';
+        } else if(token === 'ln'){
+          expression += 'ln(';
+        } else if(token === 'log'){
+          expression += 'log(';
+        } else if(token === 'sin' || token === 'cos' || token === 'tan'){
+          expression += token + '(';
+        } else if(token === 'exp'){
+          expression += 'exp(';
+        } else if(token === '!'){
+          expression += '!';
+        } else {
+          expression += token;
+        }
+        updateScreen();
+      }
+
+      keyboard.addEventListener('click', (e)=>{
+        const key = e.target.closest('button.key');
+        if(!key) return;
+        const k = key.getAttribute('data-key');
+        push(k);
+      });
+
+      // Keyboard support
+      window.addEventListener('keydown', (e)=>{
+        // allow numbers, operators, enter, backspace, parentheses, dot
+        if((e.key >= '0' && e.key <= '9') || ['+','-','*','/','.','(',')','%','^'].includes(e.key)){
+          push(e.key);
+          e.preventDefault();
+          return;
+        }
+        if(e.key === 'Enter') { push('equals'); e.preventDefault(); return; }
+        if(e.key === 'Backspace'){ push('del'); e.preventDefault(); return; }
+        if(e.key.toLowerCase()==='s') { push('sin('); e.preventDefault(); return; }
+      });
+
+      function formatNumber(n){
+        if(Math.abs(n) > 1e12) return n.toExponential(6);
+        return +parseFloat(n.toFixed(10)).toString();
+      }
+
+      // Safe-ish evaluator: maps common function names to Math.* and supports factorial and percent
+      function safeEval(input){
+        if(!input || typeof input !== 'string') return '';
+        let s = input.replace(/×/g, '*').replace(/÷/g, '/').replace(/–/g, '-');
+        // replace percentage like 50% -> (50/100)
+        s = s.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+
+        // factorial: replace n! with factorial(n)
+        // apply repeatedly to handle chained replacements
+        while(/(\d+\.?\d*)!/.test(s)){
+          s = s.replace(/(\d+\.?\d*)!/g, 'fact($1)');
+        }
+
+        // power ^ -> **
+        s = s.replace(/\^/g, '**');
+
+        // functions mapping
+        const fnMap = {
+          'sin': 'Math.sin','cos':'Math.cos','tan':'Math.tan',
+          'sqrt':'Math.sqrt','ln':'Math.log','log':'Math.log10','exp':'Math.exp',
+          'pi':'Math.PI','e':'Math.E'
+        };
+        // replace function names that are standalone
+        Object.keys(fnMap).forEach(k=>{
+          const re = new RegExp('\\b'+k+'\\b','g');
+          s = s.replace(re, fnMap[k]);
+        });
+
+        // custom functions: fact and log10
+        const context = {
+          fact: function(n){
+            n = Number(n);
+            if(n<0) return NaN;
+            if(n===0) return 1;
+            if(n%1!==0) return gamma(n+1); // use gamma for non-integers approximation
+            let r=1; for(let i=2;i<=n;i++) r*=i; return r;
+          },
+          // gamma approximation (Lanczos) for non-integer factorial
+          gamma: function(z){
+            // Lanczos approximation
+            const g = 7; const p = [0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+            if(z<0.5) return Math.PI / (Math.sin(Math.PI*z)*context.gamma(1-z));
+            z -=1; let x = p[0]; for(let i=1;i<p.length;i++) x += p[i]/(z+i);
+            const t = z+g+0.5; return Math.sqrt(2*Math.PI)*Math.pow(t,z+0.5)*Math.exp(-t)*x;
+          }
+        };
+
+        // create evaluator function with safe context
+        // allow Math and context functions only
+        const fnBody = 'const {Math} = globalThis; const fact = arguments[0].fact; const gamma = arguments[0].gamma; return ' + s + ';';
+        try{
+          const f = new Function(fnBody);
+          return f(context);
+        }catch(err){
+          throw err;
+        }
+      }
+
+      // gamma helper used by fact for non-integers
+      function gamma(z){
+        // Lanczos simplified; not exposed globally in eval context
+        const g = 7; const p = [0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+        if(z<0.5) return Math.PI / (Math.sin(Math.PI*z)*gamma(1-z));
+        z -=1; let x = p[0]; for(let i=1;i<p.length;i++) x += p[i]/(z+i);
+        const t = z+g+0.5; return Math.sqrt(2*Math.PI)*Math.pow(t,z+0.5)*Math.exp(-t)*x;
+      }
+
+      // expose a simple gamma to context used earlier
+      function fact(n){
+        n = Number(n);
+        if(n<0) return NaN;
+        if(n===0) return 1;
+        if(n%1!==0) return gamma(n+1);
+        let r=1; for(let i=2;i<=n;i++) r*=i; return r;
+      }
+
+      // initialize
+      expression = '';
+      updateScreen();
+
+    })();
+  </script>
+</body>
+</html>

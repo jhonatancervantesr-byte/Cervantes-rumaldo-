@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparativa de Estilos - Experiencia Instituto Padre Abad (JCR)</title>
+  
+  <!-- Enlace a hoja de estilo externa -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Hoja de estilo interna -->
+  <style>
+    /* Sección 2 y formulario (campos de texto) */
+    .JCR_seccion_interna {
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      color: #1e3a8a;
+      font-family: "Trebuchet MS", sans-serif;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin: 20px;
+    }
+
+    input[type="text"], input[type="email"], textarea {
+      border: 2px solid #2563eb;
+      border-radius: 6px;
+      padding: 10px;
+      width: 85%;
+      transition: 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #7c3aed;
+      box-shadow: 0 0 8px #7c3aed50;
+    }
+
+    .JCR_error {
+      border-color: red !important;
+      background-color: #fee2e2 !important;
+    }
+
+    /* Tema interno que intenta sobrescribir el tema externo */
+    body.JCR_tema_claro h2 {
+      color: #0d9488 !important;
+    }
+  </style>
+</head>
+
+<body class="JCR_tema_claro">
+
+  <header class="JCR_header_externo">
+    <h1>Comparativa de Estilos CSS</h1>
+    <p>Experiencia vivida en mis 3 años en el Instituto Padre Abad - JCR</p>
+  </header>
+
+  <!-- Sección 1: Estilos en línea -->
+  <section style="background: linear-gradient(135deg, #fde68a, #fef9c3); color: #b91c1c; font-size: 20px; text-align:center; padding: 30px; border-radius: 12px; margin: 20px;">
+    <h2>Sección 1: Estilos en línea</h2>
+    <p>En el primer año  tuve muchas expériencias  una de ellas  fue  me ise amigos de todos los profesores  del instituto   me compartieron su experiencias y me daban algunos consejos.</p>
+  </section>
+
+  <!-- Sección 2: Estilos internos -->
+  <section class="JCR_seccion_interna">
+    <h2>Sección 2: Estilos internos</h2>
+    <p>En el segundo año despues de aprobar lo cursos llendo siempre a examen con jurado, een ese años entraron nuevos profesores  como stalin  , cristhofer,soplin etc .  De  esta  esta manera el profesor soplin se convirtio en nuestro tutor y fue bien bueno. </p>
+  </section>
+
+  <!-- Sección 3: Estilos externos -->
+  <section class="JCR_seccion_externa">
+    <h2>Sección 3: Estilos externos</h2>
+    <p> Este año púes tambien llegaron nuevos profesores que son buenos con nosotros nos ayudan mucho , ya que  este es nuestro ultimo año estamos teniendo bonitas experienciencias    juntos  a nuestros profesores  especialmente con nuetsra tutora  es la mas buena de todos y nos consiente mucho . <strong>JCR_estilos.css</strong>.</p>
+  </section>
+
+  <hr>
+
+  <!-- Formulario con estilos mixtos -->
+  <h2 style="text-align:center;">Formulario de Contacto</h2>
+  <form class="JCR_formulario">
+    <label>Nombre:</label><br>
+    <input type="text" id="JCR_nombre" placeholder="Tu nombre"><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" id="JCR_email" placeholder="Tu correo"><br><br>
+
+    <label>Mensaje:</label><br>
+    <textarea id="JCR_mensaje" rows="4" placeholder="Tu mensaje..."></textarea><br><br>
+
+    <!-- Botones con estilos en línea -->
+    <button type="button" onclick="JCR_enviarFormulario()" style="background-color: #16a34a; color: white; padding: 10px 25px; border:none; border-radius:8px; transition:0.3s;">Enviar</button>
+    <button type="reset" style="background-color: #dc2626; color: white; padding: 10px 25px; border:none; border-radius:8px; transition:0.3s;">Limpiar</button>
+  </form>
+
+  <hr>
+
+  <!-- Tema dinámico -->
+  <div style="text-align:center; margin-top:20px;">
+    <button onclick="JCR_cambiarTema()" style="background-color:#7c3aed; color:white; padding:10px 25px; border:none; border-radius:8px; cursor:pointer; transition:0.3s;">
+      Cambiar Tema (Claro / Oscuro)
+    </button>
+  </div>
+
+  <footer style="background: linear-gradient(135deg, #7c3aed, #2563eb); color:white; text-align:center; padding:15px; margin-top:30px; border-radius:10px;">
+    © 2025 - Mis experiencias y aprendizajes en el Instituto Padre Abad - JCR
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
